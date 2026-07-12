@@ -17,13 +17,15 @@ public class hesapmakine {
         System.out.println("2 - cıkarma (-)");
         System.out.println("3 - carpma (*)");
         System.out.println("4 - bölme (/)");
-        System.out.print("Seçiminiz (1-4): ");
+        System.out.println("5 - Üs Alma (Sayı 1 ^ Sayı 2)");
+        System.out.println("6 - Karekök Alma (Sayı 1'in karekökü)");
+        System.out.print("Seçiminiz (1-6): ");
         int secim = scanner.nextInt();
 
         
 
         if (secim == 1) {
-            // kullanıcı 1 girdiyse toplaması gerekıyor
+            // kullanıcı 1 girdiyse toplaması gerekıyo
             double sonuc = sayi1 + sayi2;
             System.out.println("\nSonuç: " + sayi1 + " + " + sayi2 + " = " + sonuc);
 
@@ -47,14 +49,28 @@ public class hesapmakine {
                 double sonuc = sayi1 / sayi2;
                 System.out.println("\nSonuç: " + sayi1 + " / " + sayi2 + " = " + sonuc);
 
-                
             } else {
                 System.out.println("\nsıfıra bölünme işlemi yapamayız");
             }
+
+       else if (secim == 5) {
+            // Kullanıcı 5 girdiyse üs alma işlemi (Sayı 1 taban, Sayı 2 üs)
+            double sonuc = Math.pow(sayi1, sayi2);
+            System.out.println("\nSonuç: " + sayi1 + " üzeri " + sayi2 + " = " + sonuc);
+            
+        } 
+        else if (secim == 6) {
+            // Kullanıcı 6 girdiyse karekök alma işlemi (Negatif sayı kontrolü ile)
+            if (sayi1 >= 0) {
+                double sonuc = Math.sqrt(sayi1);
+                System.out.println("\nSonuç: √" + sayi1 + " = " + sonuc);
+            } else {
+                System.out.println("\nHata: Negatif sayıların karekökü reel sayılarda hesaplanamaz.");
+            }
         } 
         else {
-            // Kullanıcı olmayan bır sey gırdıyse uyarı mesajı
-            System.out.println("\ngeçersiz bir seçim yaptınız.");
+            // Kullanıcı listede olmayan bir şey girdiyse uyarı mesajı
+            System.out.println("\nGeçersiz bir seçim yaptınız.");
         }
 
         scanner.close();
